@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  default:
+    desc: List tasks
+    silent: true
+    cmds:
+      - task -t tasks/yaml.yaml --list
+
+  check:
+    desc: Check for linting/formatting errors
+    silent: true
+    cmds:
+      - yamllint --strict .
+      - yamlfmt -lint .
+
+  format:
+    desc: Fix linting/formatting errors
+    silent: true
+    cmds:
+      - yamlfmt -q .

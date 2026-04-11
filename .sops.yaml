@@ -1,0 +1,5 @@
+---
+creation_rules:
+  - path_regex: '.*\.yaml$'
+    age: >-
+      age10q7wynyrytmclkukgxxnaurt07zddpdlm52gndtl6fehq64l9phqwv0w7g

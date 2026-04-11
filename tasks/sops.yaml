@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  default:
+    desc: List tasks
+    silent: true
+    cmds:
+      - task -t tasks/sops.yaml --list
+
+  encrypt:
+    desc: Encrypt secrets using SOPS
+    silent: true
+    cmds:
+      - sops encrypt --in-place secrets.yaml || true
+
+  decrypt:
+    desc: Decrypt secrets using SOPS
+    silent: true
+    cmds:
+      - sops decrypt --in-place secrets.yaml || true
+
+  edit:
+    desc: Edit secrets using SOPS
+    silent: true
+    cmds:
+      - sops secrets.yaml

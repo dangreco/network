@@ -1,0 +1,64 @@
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+includes:
+  sops: ./tasks/sops.yaml
+  tofu: ./tasks/tofu.yaml
+  yaml: ./tasks/yaml.yaml
+
+tasks:
+  default:
+    desc: List tasks
+    silent: true
+    cmds:
+      - task --list
+
+  check:
+    desc: Check for linting/formatting errors
+    silent: true
+    deps:
+      - yaml:check
+      - tofu:check
+
+  format:
+    desc: Fix linting/formatting errors
+    silent: true
+    deps:
+      - yaml:format
+      - tofu:format
+
+  clean:
+    desc: Clean the project
+    silent: true
+    deps:
+      - tofu:clean
+
+  init:
+    desc: Initialize the project
+    silent: true
+    deps:
+      - tofu:init
+
+  plan:
+    desc: Generate an OpenTofu plan
+    silent: true
+    deps:
+      - tofu:plan
+
+  apply:
+    desc: Apply an OpenTofu plan
+    silent: true
+    deps:
+      - tofu:apply
+
+  destroy:
+    desc: Destroy an OpenTofu plan
+    silent: true
+    deps:
+      - tofu:destroy
+  test:
+    desc: Run tests
+    silent: true
+    deps:
+      - tofu:test
